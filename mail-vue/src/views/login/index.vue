@@ -1,5 +1,5 @@
 <template>
-  <div id="login-box" :style=" background ? 'background: var(--el-bg-color)' : ''">
+  <div id="login-box" :style=" background ? 'background: #151311' : ''">
     <div class="oauth-loading" :class="oauthLoading ? 'loading-show' : 'loading-hide'">
       <loading/>
     </div>
@@ -10,7 +10,7 @@
       <div class="x4 cloud"></div>
       <div class="x5 cloud"></div>
     </div>
-    <div v-else :style="background"></div>
+    <div v-else class="login-wallpaper" :style="background"></div>
     <div class="form-wrapper">
       <div class="container">
         <span class="form-title">{{ settingStore.settings.title }}</span>
@@ -313,7 +313,7 @@ function needsTurnstile(mode, open) {
 
 const loginOpacity = computed(() => {
   const opacity = settingStore.settings.loginOpacity
-  return uiStore.dark ? `rgba(0, 0, 0, ${opacity})` : `rgba(255, 255, 255, ${opacity})`
+  return `rgba(18, 17, 16, ${opacity})`
 })
 
 const hideLoginDomain = computed(() => settingStore.settings.loginDomain === 1)
@@ -323,7 +323,7 @@ const background = computed(() => {
   return settingStore.settings.background ? {
     'background-image': `url(${cvtR2Url(settingStore.settings.background)})`,
     'background-repeat': 'no-repeat',
-    'background-size': 'cover',
+    'background-size': 'contain',
     'background-position': 'center'
   } : ''
 })
@@ -657,7 +657,25 @@ function submitRegister() {
 
 <style lang="scss" scoped>
 
+.login-wallpaper {
+  position: absolute;
+  inset: 0 var(--login-panel-width) 0 0;
+  background-color: #151311;
+
+  @media (max-width: 767px) {
+    right: 0;
+  }
+}
+
 .form-wrapper {
+  --el-text-color-primary: #f4eeea;
+  --el-text-color-regular: #e2dad4;
+  --el-text-color-secondary: #bdb2ab;
+  --el-text-color-placeholder: #b6aca5;
+  --el-bg-color: #24211f;
+  --el-fill-color-blank: #24211f;
+  --el-border-color: #554b45;
+  --el-border-color-light: #554b45;
   position: fixed;
   right: 0;
   height: 100%;
@@ -677,13 +695,12 @@ function submitRegister() {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 450px;
+  width: var(--login-panel-width);
   height: 100%;
   border-left: 1px solid var(--login-border);
   box-shadow: var(--el-box-shadow-light);
   @media (max-width: 1024px) {
     padding: 20px 18px;
-    width: 384px;
     margin-left: 18px;
   }
   @media (max-width: 767px) {
@@ -850,6 +867,8 @@ function submitRegister() {
 }
 
 #login-box {
+  --login-panel-width: 450px;
+
   position: relative;
   background: linear-gradient(to bottom, #2980b9, #6dd5fa, #fff);
   font: 100% Arial, sans-serif;
@@ -859,6 +878,10 @@ function submitRegister() {
   overflow-x: hidden;
   display: grid;
   grid-template-columns: 1fr;
+
+  @media (max-width: 1024px) {
+    --login-panel-width: 384px;
+  }
 }
 
 
