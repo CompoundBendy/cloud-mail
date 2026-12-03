@@ -1,5 +1,5 @@
 <template>
-  <div id="login-box" :style=" background ? 'background: #151311' : ''">
+  <div id="login-box" :style=" background ? 'background: var(--el-bg-color)' : ''">
     <div class="oauth-loading" :class="oauthLoading ? 'loading-show' : 'loading-hide'">
       <loading/>
     </div>
@@ -313,7 +313,7 @@ function needsTurnstile(mode, open) {
 
 const loginOpacity = computed(() => {
   const opacity = settingStore.settings.loginOpacity
-  return `rgba(18, 17, 16, ${opacity})`
+  return uiStore.dark ? `rgba(0, 0, 0, ${opacity})` : `rgba(255, 255, 255, ${opacity})`
 })
 
 const hideLoginDomain = computed(() => settingStore.settings.loginDomain === 1)
@@ -668,14 +668,6 @@ function submitRegister() {
 }
 
 .form-wrapper {
-  --el-text-color-primary: #f4eeea;
-  --el-text-color-regular: #e2dad4;
-  --el-text-color-secondary: #bdb2ab;
-  --el-text-color-placeholder: #b6aca5;
-  --el-bg-color: #24211f;
-  --el-fill-color-blank: #24211f;
-  --el-border-color: #554b45;
-  --el-border-color-light: #554b45;
   position: fixed;
   right: 0;
   height: 100%;
